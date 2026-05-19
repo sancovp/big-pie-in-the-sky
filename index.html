@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!-- SWAP:BUSINESS_NAME -->Big Pie in the Sky<!-- /SWAP --> | <!-- SWAP:CITY1 -->Kennesaw<!-- /SWAP --> GA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --burgundy:#6b1f2e;--burgundy-dark:#4a1620;--burgundy-light:#8a3142;--burgundy-deep:#3a0f18;
+  --cream:#faf5ec;--cream-dark:#f0e8d8;--cream-deep:#e6dcc6;
+  --gold:#c89d4a;--gold-light:#d9b466;--gold-hover:#b08838;--gold-glow:rgba(200,157,74,.18);
+  --charcoal:#2a1f1a;--warm-gray:#6e5e54;--warm-gray-light:#a89888;
+  --font-serif:'Playfair Display',Georgia,serif;
+  --font-body:Inter,-apple-system,system-ui,sans-serif;
+  --max:1200px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--charcoal);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* === LIQUID GLASS === */
+.liquid-glass{background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(107,31,46,.06);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 32px rgba(107,31,46,.04);position:relative;overflow:hidden}
+.liquid-glass-dark{background:rgba(58,15,24,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(200,157,74,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.06);position:relative;overflow:hidden}
+
+/* === GRAIN === */
+.grain{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.18;mix-blend-mode:multiply}
+.grain svg{width:100%;height:100%;opacity:.08}
+
+/* === SCROLL ANIMATIONS === */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-scale{opacity:0;transform:scale(.96);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.s1{transition-delay:.1s}.s2{transition-delay:.2s}.s3{transition-delay:.25s}
+.s4{transition-delay:.35s}.s5{transition-delay:.45s}.s6{transition-delay:.55s}
+
+/* === NAV === */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:20px 0;transition:all .4s}
+nav.scrolled .nav-pill{background:rgba(58,15,24,.85);box-shadow:0 8px 32px rgba(58,15,24,.3)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-pill{display:flex;align-items:center;gap:32px;padding:14px 32px;border-radius:50px;transition:all .4s}
+.nav-logo{font-family:var(--font-serif);font-weight:700;font-size:22px;color:var(--cream);letter-spacing:.3px}
+.nav-logo span{color:var(--gold);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s;opacity:.85}
+.nav-links a:hover{color:var(--gold);opacity:1}
+.nav-cta{background:var(--gold);color:var(--burgundy-deep);padding:11px 24px;border-radius:50px;font-weight:700;font-size:11px;text-decoration:none;text-transform:uppercase;letter-spacing:1.5px;transition:all .3s;opacity:1!important}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 24px var(--gold-glow)}
+
+/* === HERO === */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;padding:130px 24px 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,15,24,.55) 0%,rgba(42,31,26,.78) 100%)}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:1}
+.hero-orb-1{top:-20%;right:-10%;width:900px;height:900px;background:radial-gradient(circle,var(--gold-glow),transparent 60%);animation:drift 14s ease-in-out infinite}
+.hero-orb-2{bottom:-25%;left:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(107,31,46,.2),transparent 60%);animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-25px) scale(1.04)}66%{transform:translate(-20px,30px) scale(.98)}}
+.hero-content{max-width:880px;margin:0 auto;text-align:center;position:relative;z-index:2;color:var(--cream)}
+.hero-label{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid rgba(200,157,74,.4)}
+.hero h1{font-family:var(--font-serif);font-size:clamp(44px,7.5vw,90px);font-weight:700;color:var(--cream);line-height:1.05;letter-spacing:-1px;margin-bottom:28px;font-style:italic}
+.hero h1 span{color:var(--gold);font-style:normal;font-weight:600}
+.hero-sub{font-size:clamp(15px,1.8vw,18px);color:rgba(250,245,236,.88);margin:0 auto 40px;max-width:580px;line-height:1.75;font-weight:400}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{padding:18px 38px;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:none;text-transform:uppercase;letter-spacing:2px}
+.btn-fill{background:var(--gold);color:var(--burgundy-deep)}.btn-fill:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 12px 36px var(--gold-glow)}
+.btn-glass{background:transparent;color:var(--cream);border:1.5px solid rgba(250,245,236,.4)}.btn-glass:hover{border-color:var(--gold);color:var(--gold)}
+.hero-rating{margin-top:32px;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-stars{color:var(--gold);font-size:16px;letter-spacing:3px}
+.hero-rating-text{font-size:12px;color:rgba(250,245,236,.7);font-weight:500;letter-spacing:1px}
+
+/* === TRUST STRIP === */
+.trust{background:var(--burgundy);padding:36px 24px;text-align:center;color:var(--cream);position:relative;z-index:2}
+.trust-grid{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:center}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.trust-num{font-family:var(--font-serif);font-size:32px;font-weight:700;color:var(--gold);font-style:italic;line-height:1}
+.trust-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,245,236,.7);font-weight:500}
+
+/* === AWARDS === */
+.awards{padding:56px 24px;background:var(--cream-dark);border-top:1px solid rgba(107,31,46,.06);border-bottom:1px solid rgba(107,31,46,.06)}
+.awards-inner{max-width:var(--max);margin:0 auto;text-align:center}
+.awards-label{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:24px}
+.awards-row{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.award{padding:14px 24px;border-radius:8px;text-align:center;min-width:160px;transition:all .3s}
+.award:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(107,31,46,.08)}
+.award strong{display:block;font-family:var(--font-serif);font-size:15px;font-weight:700;color:var(--burgundy);letter-spacing:.3px}
+.award span{display:block;font-size:10px;font-weight:600;color:var(--gold-hover);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+
+/* === SECTION === */
+.section{min-height:100vh;display:flex;align-items:center;padding:120px 24px;position:relative}
+.section-inner{max-width:var(--max);margin:0 auto;width:100%}
+.section-label{font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold-hover);margin-bottom:14px}
+.section-title{font-family:var(--font-serif);font-size:clamp(34px,5.5vw,60px);font-weight:700;color:var(--burgundy);letter-spacing:-.5px;line-height:1.1;margin-bottom:18px;font-style:italic}
+.section-title em{font-style:normal;color:var(--gold-hover)}
+.section-desc{font-size:17px;color:var(--warm-gray);max-width:580px;line-height:1.75}
+
+/* === MENU === */
+.menu-header{text-align:center;margin-bottom:56px}
+.menu-header .section-desc{margin:18px auto 0}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px}
+.dish{display:flex;gap:20px;align-items:flex-start;padding:24px;border-radius:14px;transition:all .3s}
+.dish:hover{transform:translateY(-3px)}
+.dish-img{width:96px;height:96px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--gold);box-shadow:0 8px 24px rgba(107,31,46,.15)}
+.dish-img img{width:100%;height:100%;object-fit:cover;display:block}
+.dish-body{flex:1;min-width:0}
+.dish-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;border-bottom:1px dotted rgba(107,31,46,.25);padding-bottom:4px}
+.dish-name{font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--burgundy);line-height:1.2}
+.dish-price{font-family:var(--font-serif);font-size:18px;font-weight:600;color:var(--gold-hover);font-style:italic;white-space:nowrap}
+.dish-desc{font-size:14px;color:var(--warm-gray);line-height:1.65;font-style:italic}
+
+/* === ABOUT (dark burgundy) === */
+.about{padding:120px 24px;background:var(--burgundy);color:var(--cream);position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.about::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative}
+.about-text .section-label{color:var(--gold)}
+.about-text .section-title{color:var(--cream)}
+.about-text .section-title em{color:var(--gold-light)}
+.about-text p{font-size:17px;color:rgba(250,245,236,.85);line-height:1.85;margin-bottom:18px}
+.about-text p.lead{font-family:var(--font-serif);font-size:22px;font-style:italic;color:var(--gold-light);line-height:1.5;margin-bottom:24px;font-weight:500}
+.about-img{border-radius:8px;overflow:hidden;box-shadow:0 32px 64px rgba(0,0,0,.35);position:relative}
+.about-img::before{content:"";position:absolute;inset:0;border:1px solid rgba(200,157,74,.3);pointer-events:none;z-index:2}
+.about-img img{width:100%;height:auto;display:block}
+.signature{margin-top:32px;padding-top:24px;border-top:1px solid rgba(200,157,74,.25)}
+.signature-name{font-family:var(--font-serif);font-size:24px;font-style:italic;color:var(--gold);margin-bottom:2px}
+.signature-role{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,245,236,.6)}
+
+/* === TESTIMONIALS === */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.test{border-radius:20px;padding:40px 32px;transition:all .4s}
+.test:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(107,31,46,.1)}
+.test .stars{color:var(--gold);font-size:18px;letter-spacing:4px;margin-bottom:18px;font-weight:700}
+.test p{font-family:var(--font-serif);font-size:18px;line-height:1.65;color:var(--charcoal);font-style:italic;margin-bottom:24px;font-weight:500}
+.t-footer{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(107,31,46,.1)}
+.t-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-serif);font-size:15px;color:var(--cream);flex-shrink:0;letter-spacing:.5px}
+.t-name{font-weight:700;font-size:14px;color:var(--burgundy)}
+.t-src{font-size:12px;color:var(--warm-gray)}
+.pill{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.pill-opentable{background:rgba(218,65,75,.12);color:#a8333d}
+.pill-yelp{background:rgba(196,28,28,.12);color:#a82424}
+.pill-google{background:rgba(100,160,255,.12);color:#3b6bb5}
+.pill-tripadvisor{background:rgba(46,139,87,.12);color:#2e7d4a}
+
+/* === RESERVATION CTA === */
+.reserve{padding:120px 24px;background:linear-gradient(135deg,var(--burgundy-deep) 0%,var(--burgundy) 60%,var(--burgundy-light) 100%);text-align:center;color:var(--cream);position:relative;overflow:hidden;min-height:60vh;display:flex;align-items:center}
+.reserve::before{content:"";position:absolute;top:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow),transparent 70%);pointer-events:none}
+.reserve::after{content:"";position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow),transparent 70%);pointer-events:none;animation:drift 12s ease-in-out infinite}
+.reserve-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.reserve .section-label{color:var(--gold)}
+.reserve h2{font-family:var(--font-serif);font-size:clamp(36px,5vw,56px);font-weight:700;color:var(--cream);margin-bottom:18px;font-style:italic;line-height:1.1}
+.reserve p{font-size:18px;color:rgba(250,245,236,.85);margin-bottom:40px;line-height:1.75}
+.reserve-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.reserve-note{margin-top:32px;font-size:13px;color:rgba(250,245,236,.6);letter-spacing:1px}
+.reserve-note a{color:var(--gold);text-decoration:none;font-weight:600}
+
+/* === VISIT === */
+.visit{padding:120px 24px;background:var(--cream);min-height:100vh;display:flex;align-items:center}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.visit-info h3{font-family:var(--font-serif);font-size:24px;color:var(--burgundy);margin-bottom:8px;font-weight:600}
+.visit-info .info-block{padding:20px 0;border-bottom:1px solid rgba(107,31,46,.1)}
+.visit-info .info-block:last-child{border-bottom:none}
+.info-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.info-row svg{width:18px;height:18px;color:var(--gold-hover);flex-shrink:0;margin-top:3px}
+.info-row-text{font-size:15px;color:var(--charcoal);line-height:1.6}
+.info-row-text strong{display:block;color:var(--burgundy);font-weight:700;margin-bottom:2px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.hours-table{width:100%;border-collapse:collapse;margin-top:6px}
+.hours-table td{padding:9px 0;font-size:14px;color:var(--charcoal);border-bottom:1px dotted rgba(107,31,46,.12)}
+.hours-table td:first-child{font-weight:600;color:var(--burgundy);font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.hours-table td:last-child{text-align:right;font-family:var(--font-serif);font-style:italic;color:var(--warm-gray)}
+.hours-table tr.closed td:last-child{color:var(--burgundy-light);font-weight:600}
+.visit-map{background:var(--cream-dark);border-radius:14px;height:480px;overflow:hidden;border:1px solid rgba(107,31,46,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background-image:linear-gradient(45deg,var(--cream-dark) 25%,transparent 25%),linear-gradient(-45deg,var(--cream-dark) 25%,transparent 25%);background-size:24px 24px;background-color:var(--cream-deep);position:relative}
+.visit-map svg{width:40px;height:40px;color:var(--burgundy);margin-bottom:14px}
+.visit-map-label{font-family:var(--font-serif);font-size:18px;color:var(--burgundy);font-weight:600;font-style:italic;margin-bottom:6px}
+.visit-map-addr{font-size:13px;color:var(--warm-gray);letter-spacing:.5px}
+
+/* === FOOTER === */
+footer{background:var(--burgundy-deep);color:var(--cream);padding:64px 24px 32px}
+.footer-grid{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{font-family:var(--font-serif);font-size:28px;font-weight:700;color:var(--cream);margin-bottom:14px;font-style:italic}
+.footer-brand span{color:var(--gold)}
+.footer-tagline{font-size:14px;color:rgba(250,245,236,.6);line-height:1.7;max-width:300px}
+.footer-col h4{font-family:var(--font-serif);font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600;font-style:normal}
+.footer-col a,.footer-col span{display:block;color:rgba(250,245,236,.75);font-size:14px;text-decoration:none;margin-bottom:10px;transition:color .25s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{max-width:var(--max);margin:0 auto;padding-top:32px;border-top:1px solid rgba(200,157,74,.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;color:rgba(250,245,236,.5);letter-spacing:.5px}
+.footer-bottom .permit{color:var(--gold)}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .hero{padding:100px 24px 60px}
+  .nav-links a:not(.nav-cta){display:none}
+  .trust-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .about-grid,.visit-grid,.menu-grid,.t-grid{grid-template-columns:1fr;gap:48px}
+  .about-img{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .visit-map{height:320px}
+  .section{min-height:auto;padding:80px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"><svg xmlns="http://www.w3.org/2000/svg"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg></div>
+
+<nav id="navbar">
+<div class="nav-inner">
+  <div class="nav-pill liquid-glass-dark">
+    <div class="nav-logo"><!-- SWAP:BUSINESS_NAME -->Big Pie in the Sky<!-- /SWAP --></div>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#story">Our Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a href="#reserve" class="nav-cta" data-swap="RESERVATION_LINK">Reserve</a>
+    </div>
+  </div>
+</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg" data-swap="HERO_IMAGE" style="background-image:url('https://images.unsplash.com/photo-1593504049359-74330189a345?w=1800&q=85')"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-label reveal"><!-- SWAP:HERO_LABEL -->Featured on Food Network &amp; Travel Channel · Since 2007<!-- /SWAP --></div>
+    <h1 class="reveal s1"><!-- SWAP:HERO_HEADLINE -->Home of the<br><span>30-inch</span> pizza.<br>Kennesaw, since 2007.<!-- /SWAP --></h1>
+    <p class="hero-sub reveal s2"><!-- SWAP:HERO_SUB -->Dirk Tendick started Big Pie in the Sky in 2003 while finishing his business degree at Kennesaw State. Found used stone deck ovens on eBay. Opened the doors February 2007. Featured on Food Network's Ginormous Food and Travel Channel's Man v Food.<!-- /SWAP --></p>
+    <div class="hero-buttons reveal s3">
+      <a href="#reserve" class="btn btn-fill" data-swap="RESERVATION_LINK">Reserve a Table</a>
+      <a href="#menu" class="btn btn-glass">View Menu</a>
+    </div>
+    <div class="hero-rating reveal s4">
+      <div class="hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="hero-rating-text"><!-- SWAP:HERO_RATING_TEXT -->4.1 ★ TripAdvisor · #9 of 359 Kennesaw restaurants · 242 reviews<!-- /SWAP --></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+<div class="trust-grid">
+  <div class="trust-item reveal s1"><div class="trust-num"><!-- SWAP:YEARS -->18+<!-- /SWAP --></div><div class="trust-label">Years Serving</div></div>
+  <div class="trust-item reveal s2"><div class="trust-num"><!-- SWAP:RATING -->4.1<!-- /SWAP -->&#9733;</div><div class="trust-label">Google · Yelp · OpenTable</div></div>
+  <div class="trust-item reveal s3"><div class="trust-num"><!-- SWAP:GUESTS -->Featured<!-- /SWAP --></div><div class="trust-label">Guests Served</div></div>
+  <div class="trust-item reveal s4"><div class="trust-num">A</div><div class="trust-label">Health Score</div></div>
+</div>
+</section>
+
+<section class="awards">
+<div class="awards-inner">
+  <div class="awards-label reveal">Recognized By</div>
+  <div class="awards-row">
+    <div class="award liquid-glass reveal s1"><strong>Food Network</strong><span>Ginormous Food</span></div>
+    <div class="award liquid-glass reveal s2"><strong>Travel Channel</strong><span>Man v Food</span></div>
+    <div class="award liquid-glass reveal s3"><strong>TripAdvisor</strong><span>#9 of 359 · 242 Reviews</span></div>
+    <div class="award liquid-glass reveal s4"><strong>Voyage ATL</strong><span>Featured Interview</span></div>
+    <div class="award liquid-glass reveal s5"><strong>Local TV</strong><span>Multiple Features</span></div>
+  </div>
+    <div class="award liquid-glass reveal s2"><strong>Yelp</strong><span>Top 100 ATL</span></div>
+    <div class="award liquid-glass reveal s3"><strong>Tripadvisor</strong><span>Travelers' Choice</span></div>
+    <div class="award liquid-glass reveal s4"><strong>AJC</strong><span>Editor's Pick</span></div>
+    <div class="award liquid-glass reveal s5"><strong>Google</strong><span>&#9733; Reviewed</span></div>
+  </div>
+</div>
+</section>
+
+<section class="section" id="menu">
+<div class="section-inner">
+  <div class="menu-header">
+    <div class="section-label reveal">Chef's Selections</div>
+    <div class="section-title reveal s1">From the <em>kitchen</em></div>
+    <div class="section-desc reveal s2" style="margin-left:auto;margin-right:auto;text-align:center">A rotating menu of seasonal favorites. Pasta made fresh each morning; sourcing local where the season allows.</div>
+  </div>
+  <div class="menu-grid">
+    <div class="dish liquid-glass reveal s1">
+      <div class="dish-img"><img data-swap="DISH1_IMG" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=200&q=80" alt="Dish"></div>
+      <div class="dish-body">
+        <div class="dish-head"><div class="dish-name"><!-- SWAP:DISH1_NAME -->The 30" Big Pie<!-- /SWAP --></div><div class="dish-price"><!-- SWAP:DISH1_PRICE -->$34.95<!-- /SWAP --></div></div>
+        <div class="dish-desc"><!-- SWAP:DISH1_DESC -->The signature — fresh NY-style dough, hand-tossed, stone-deck baked. Feeds 8–10 people. Build your own with any of our toppings.<!-- /SWAP --></div>
+      </div>
+    </div>
+    <div class="dish liquid-glass reveal s2">
+      <div class="dish-img"><img data-swap="DISH2_IMG" src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=200&q=80" alt="Dish"></div>
+      <div class="dish-body">
+        <div class="dish-head"><div class="dish-name"><!-- SWAP:DISH2_NAME -->Carnivore Challenge<!-- /SWAP --></div><div class="dish-price"><!-- SWAP:DISH2_PRICE -->$59<!-- /SWAP --></div></div>
+        <div class="dish-desc"><!-- SWAP:DISH2_DESC -->30-inch pie, two-person 60-minute eating challenge. Featured on Travel Channel's Man v Food. Names go on the wall.<!-- /SWAP --></div>
+      </div>
+    </div>
+    <div class="dish liquid-glass reveal s3">
+      <div class="dish-img"><img data-swap="DISH3_IMG" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&q=80" alt="Dish"></div>
+      <div class="dish-body">
+        <div class="dish-head"><div class="dish-name"><!-- SWAP:DISH3_NAME -->Large 20" NY Pie<!-- /SWAP --></div><div class="dish-price"><!-- SWAP:DISH3_PRICE -->$22.45<!-- /SWAP --></div></div>
+        <div class="dish-desc"><!-- SWAP:DISH3_DESC -->Classic 20-inch New York Style pizza. Hand-tossed, stone-baked. The family-night size.<!-- /SWAP --></div>
+      </div>
+    </div>
+    <div class="dish liquid-glass reveal s4">
+      <div class="dish-img"><img data-swap="DISH4_IMG" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80" alt="Dish"></div>
+      <div class="dish-body">
+        <div class="dish-head"><div class="dish-name"><!-- SWAP:DISH4_NAME -->Medium 16" Pie<!-- /SWAP --></div><div class="dish-price"><!-- SWAP:DISH4_PRICE -->$17.45<!-- /SWAP --></div></div>
+        <div class="dish-desc"><!-- SWAP:DISH4_DESC -->Solo or share. Same fresh dough, same NY-style approach, same stone deck. Just sized for a smaller table.<!-- /SWAP --></div>
+      </div>
+    </div>
+    <div class="dish liquid-glass reveal s5">
+      <div class="dish-img"><img data-swap="DISH5_IMG" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=200&q=80" alt="Dish"></div>
+      <div class="dish-body">
+        <div class="dish-head"><div class="dish-name"><!-- SWAP:DISH5_NAME -->Stromboli &amp; Calzones<!-- /SWAP --></div><div class="dish-price"><!-- SWAP:DISH5_PRICE -->mkt<!-- /SWAP --></div></div>
+        <div class="dish-desc"><!-- SWAP:DISH5_DESC -->House-rolled stromboli and calzones — same fresh dough, packed with classic Italian fillings.<!-- /SWAP --></div>
+      </div>
+    </div>
+    <div class="dish liquid-glass reveal s6">
+      <div class="dish-img"><img data-swap="DISH6_IMG" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=80" alt="Dish"></div>
+      <div class="dish-body">
+        <div class="dish-head"><div class="dish-name"><!-- SWAP:DISH6_NAME -->Boneless Wings &amp; Sides<!-- /SWAP --></div><div class="dish-price"><!-- SWAP:DISH6_PRICE -->mkt<!-- /SWAP --></div></div>
+        <div class="dish-desc"><!-- SWAP:DISH6_DESC -->Wings, subs, salads, desserts. Everything to round out the table when one 30-inch isn't enough.<!-- /SWAP --></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="about" id="story">
+<div class="section-inner">
+<div class="about-grid">
+  <div class="about-text">
+    <div class="section-label reveal">Our Story</div>
+    <div class="section-title reveal s1">Cooking the way <em>it used to be done</em>.</div>
+    <p class="lead reveal s2"><!-- SWAP:ABOUT_P1 -->Dirk Tendick had the concept for Big Pie in the Sky in 2003 while finishing his business degree at Kennesaw State University. Missed the pizza scene from where he transferred from. Perfected a recipe for 20-inch and 30-inch pies, wrote the business plan, found used stone deck ovens on eBay, and opened the doors in February 2007.<!-- /SWAP --></p>
+    <p class="reveal s3"><!-- SWAP:ABOUT_P2 -->Eighteen years later the dough is still made fresh from scratch every day using the original New York Style recipe. Pizzas are still hand-tossed and cooked on stone deck ovens. The 30-inch — still the signature — still feeds 8 to 10 people. The Carnivore Challenge is still on the menu. And the pizza ovens are still working overtime.<!-- /SWAP --> opened in 2014 with one rule: nothing on the plate that the chef wouldn't serve their own family. A decade later, that hasn't changed.<!-- /SWAP --></p>
+    <p class="reveal s4"><!-- SWAP:ABOUT_P3 -->Featured on Food Network's Ginormous Food series. Featured on Travel Channel's Man v Food. Featured on multiple local Atlanta TV news stations. Plus 242 TripAdvisor reviews and an article in Voyage ATL Magazine.<!-- /SWAP --></p>
+    <div class="signature reveal s5">
+      <div class="signature-name"><!-- SWAP:CHEF_NAME -->Dirk Tendick<!-- /SWAP --></div>
+      <div class="signature-role"><!-- SWAP:CHEF_ROLE -->Owner · KSU Class of 2003<!-- /SWAP --></div>
+    </div>
+  </div>
+  <div class="about-img reveal-scale">
+    <img data-swap="ABOUT_IMAGE" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800&q=85" alt="Chef preparing food">
+  </div>
+</div>
+</div>
+</section>
+
+<section class="section" id="reviews">
+<div class="section-inner">
+  <div class="menu-header">
+    <div class="section-label reveal">In Their Words</div>
+    <div class="section-title reveal s1">What guests <em>are saying</em>.</div>
+    <div class="section-desc reveal s2" style="margin-left:auto;margin-right:auto;text-align:center">Verified reviews from OpenTable, Google, Yelp, and Tripadvisor — the ones that made us pause and smile.</div>
+  </div>
+  <div class="t-grid">
+    <div class="test liquid-glass reveal s1">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"They can make a 32-inch pizza crispy to the center — which is harder to do than it sounds. Delicious pizza at a reasonable price."</p>
+      <div class="t-footer">
+        <div class="t-av" style="background:linear-gradient(135deg,var(--burgundy),var(--burgundy-light))">VT</div>
+        <div><div class="t-name">Verified Diner</div><div class="t-src"><span class="pill pill-tripadvisor">TripAdvisor</span></div></div>
+      </div>
+    </div>
+    <div class="test liquid-glass reveal s2">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Man Versus Food spot — the pizzas are bigger than your small child. Worth the drive."</p>
+      <div class="t-footer">
+        <div class="t-av" style="background:linear-gradient(135deg,#a8333d,#751f27)">VT</div>
+        <div><div class="t-name">Verified Diner</div><div class="t-src"><span class="pill pill-tripadvisor">TripAdvisor · Man v Food fan</span></div></div>
+      </div>
+    </div>
+    <div class="test liquid-glass reveal s3">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"The biggest pizzas in north Atlanta. You can buy a single slice if you're solo, or get the whole 30-inch if you've got a group."</p>
+      <div class="t-footer">
+        <div class="t-av" style="background:linear-gradient(135deg,#4a80d4,#2a5db5)">LE</div>
+        <div><div class="t-name">Local Eater</div><div class="t-src"><span class="pill pill-google">Google Reviews</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="reserve" id="reserve">
+<div class="reserve-inner">
+  <div class="section-label reveal" style="text-align:center">Reservations</div>
+  <h2 class="reveal s1">Join us for dinner.</h2>
+  <p class="reveal s2">Friday and Saturday book out two weeks in advance. Tuesday through Thursday usually has same-week openings. Walk-ins welcome at the bar.</p>
+  <div class="reserve-buttons reveal s3">
+    <a href="#" class="btn btn-fill" data-swap="RESERVATION_LINK">Book a Table</a>
+    <a href="tel:<!-- SWAP:PHONE -->(770) 420-8883<!-- /SWAP -->" class="btn btn-glass">Call <!-- SWAP:PHONE -->(770) 420-8883<!-- /SWAP --></a>
+  </div>
+  <div class="reserve-note reveal s4">Private dining &amp; full buyouts available — <a href="mailto:<!-- SWAP:EMAIL -->info@bigpieinthesky.com<!-- /SWAP -->">events inquiry</a></div>
+</div>
+</section>
+
+<section class="visit" id="visit">
+<div class="section-inner">
+<div class="visit-grid">
+
+  <div class="visit-info reveal">
+    <div class="section-label">Visit</div>
+    <div class="section-title">Find <em>us</em>.</div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="info-row-text"><strong>Address</strong><!-- SWAP:ADDRESS -->2090 Baker Rd Ste 103<br>Kennesaw, GA 30144<!-- /SWAP --></div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="info-row-text"><strong>Phone</strong><a href="tel:<!-- SWAP:PHONE -->(770) 420-8883<!-- /SWAP -->" style="color:inherit;text-decoration:none"><!-- SWAP:PHONE -->(770) 420-8883<!-- /SWAP --></a></div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="info-row-text" style="width:100%"><strong>Hours</strong>
+          <table class="hours-table">
+            <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+            <tr><td>Tue – Thu</td><td>5:00 – 10:00 pm</td></tr>
+            <tr><td>Fri – Sat</td><td>5:00 – 11:00 pm</td></tr>
+            <tr><td>Sunday</td><td>4:00 – 9:00 pm</td></tr>
+            <tr><td>Brunch (Sat–Sun)</td><td>10:30 am – 2:00 pm</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="visit-map reveal-scale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <div class="visit-map-label"><!-- SWAP:BUSINESS_NAME -->Big Pie in the Sky<!-- /SWAP --></div>
+    <div class="visit-map-addr"><!-- SWAP:ADDRESS_SHORT -->Baker Rd · Kennesaw, GA<!-- /SWAP --></div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+  <div>
+    <div class="footer-brand"><!-- SWAP:BUSINESS_NAME -->Big Pie in the Sky<!-- /SWAP --></div>
+    <div class="footer-tagline"><!-- SWAP:FOOTER_TAGLINE -->Home of the 30-inch pizza. NY-style dough, made fresh daily. Kennesaw, GA since 2007.<!-- /SWAP --></div>
+  </div>
+  <div class="footer-col">
+    <h4>Visit</h4>
+    <a href="#menu">Menu</a>
+    <a href="#story">Our Story</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Hours &amp; Location</a>
+  </div>
+  <div class="footer-col">
+    <h4>Reserve</h4>
+    <a href="#" data-swap="RESERVATION_LINK">Book Online</a>
+    <a href="tel:<!-- SWAP:PHONE -->(770) 420-8883<!-- /SWAP -->"><!-- SWAP:PHONE -->(770) 420-8883<!-- /SWAP --></a>
+    <a href="mailto:<!-- SWAP:EMAIL -->info@bigpieinthesky.com<!-- /SWAP -->">Private Events</a>
+  </div>
+  <div class="footer-col">
+    <h4>Follow</h4>
+    <a href="#" data-swap="INSTAGRAM">Instagram</a>
+    <a href="#" data-swap="FACEBOOK">Facebook</a>
+    <a href="#" data-swap="OPENTABLE">OpenTable</a>
+  </div>
+</div>
+<div class="footer-bottom">
+  <div>&copy; 2026 <!-- SWAP:BUSINESS_NAME -->Big Pie in the Sky<!-- /SWAP -->. All rights reserved.</div>
+  <div class="permit">GA Food Service Permit #<!-- SWAP:PERMIT -->FS-000000<!-- /SWAP --> · Health Score A</div>
+</div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target)}})},{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal,.reveal-scale').forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80)});
+</script>
+</body>
+</html>
